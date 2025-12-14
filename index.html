@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>BEYOND FINAL LOVE 🖤🤍💗</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  height:100vh;
+  background:black;
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+}
+section{
+  position:absolute;
+  inset:0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+}
+
+/* ===== GLOBAL EFFECT ===== */
+.heart{
+  position:absolute;
+  bottom:-40px;
+  pointer-events:none;
+  animation:rise linear infinite;
+}
+@keyframes rise{to{transform:translateY(-150vh) rotate(900deg);opacity:0}}
+
+.glow-bg{
+  position:absolute;
+  inset:-60%;
+  background:radial-gradient(circle at center, rgba(255,120,170,.35), transparent 60%);
+  animation:pulse 3s infinite;
+}
+@keyframes pulse{50%{transform:scale(1.4)}}
+
+/* ===== PAGE 1 GAME ===== */
+#page1{flex-direction:column}
+
+h1{
+  font-size:38px;
+  margin-bottom:18px;
+  color:#ff77aa;
+  text-shadow:0 0 40px #ff77aa;
+}
+.question{font-size:25px;margin-bottom:40px}
+
+button{
+  padding:17px 48px;
+  border:none;
+  border-radius:50px;
+  font-size:18px;
+  cursor:pointer;
+}
+.yes{background:linear-gradient(135deg,#ff77aa,#ff2d55);color:white;box-shadow:0 0 40px #ff77aa}
+.no{position:absolute;background:transparent;border:1px solid #ff77aa;color:#ff77aa}
+
+/* ===== PAGE 2 ===== */
+#page2{display:none;flex-direction:column}
+.type{font-size:24px;line-height:2.1;max-width:780px;text-shadow:0 0 20px rgba(255,120,170,.7)}
+.cursor{width:2px;background:#ff77aa;display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* ===== PAGE 3 FINAL ===== */
+#page3{display:none;flex-direction:column}
+
+.big-heart{font-size:180px;animation:beat 1s infinite}
+@keyframes beat{50%{transform:scale(1.7)}}
+
+.end-text{font-size:26px;max-width:800px;line-height:2.1;margin-top:30px;text-shadow:0 0 30px rgba(255,120,170,1)}
+
+.fire{
+  position:absolute;
+  pointer-events:none;
+  animation:fire 1.4s forwards;
+}
+@keyframes fire{from{transform:scale(.2);opacity:1}to{transform:scale(4) translate(var(--x),var(--y));opacity:0}}
+
+.fade{
+  position:absolute;
+  inset:0;
+  background:black;
+  animation:fade 7s forwards;
+}
+@keyframes fade{to{opacity:1}}
+
+.final-line{
+  position:absolute;
+  font-size:30px;
+  letter-spacing:3px;
+  opacity:0;
+  animation:show 7s forwards;
+}
+@keyframes show{85%{opacity:0}100%{opacity:1}}
+</style>
+</head>
+<body>
+
+<section id="page1">
+  <h1>AKU SUKA KAMU 🤍</h1>
+  <div class="question">Kalau aku minta satu hal… kamu mau nggak sama aku?</div>
+  <div style="position:relative;width:360px;height:160px">
+    <button class="yes" onclick="goPage2()">IYA</button>
+    <button class="no" id="noBtn">TIDAK</button>
+  </div>
+</section>
+
+<section id="page2">
+  <h1>ONLY YOU</h1>
+  <div class="type"><span id="typing"></span><span class="cursor"></span></div>
+</section>
+
+<section id="page3">
+  <div class="glow-bg"></div>
+  <h1>BEYOND LOVE</h1>
+  <div class="big-heart">🤍</div>
+  <div class="end-text">Aku nggak tau masa depan bakal kayak apa. Tapi kalau aku boleh milih siapa yang ada di sampingku saat dunia berubah, jawabannya tetap kamu. Bukan karena kebetulan, tapi karena hatiku selalu pulang ke kamu.</div>
+</section>
+
+<script>
+/* MUSIC FLOW */
+const music1=new Audio('https://cdn.pixabay.com/audio/2023/03/28/audio_8f6b9f7b1d.mp3');
+const music2=new Audio('https://cdn.pixabay.com/audio/2022/03/15/audio_3d6a2a2c99.mp3');
+music1.loop=true;music2.loop=true;
+music1.volume=.5;music2.volume=.6;
+
+/* LOVE RAIN */
+function rain(){
+  const h=document.createElement('div');
+  h.className='heart';
+  h.innerHTML=['🤍','💗','💕','💖'][Math.floor(Math.random()*4)];
+  h.style.left=Math.random()*100+'vw';
+  h.style.fontSize=(24+Math.random()*50)+'px';
+  h.style.animationDuration=(3+Math.random()*5)+'s';
+  document.body.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+}
+setInterval(rain,35);
+
+/* NO BUTTON MOVE */
+noBtn.onmouseover=()=>{
+  noBtn.style.left=Math.random()*280+'px';
+  noBtn.style.top=Math.random()*120+'px';
+}
+
+/* PAGE FLOW */
+function goPage2(){
+  music1.play();
+  page1.style.display='none';
+  page2.style.display='flex';
+  type();
+}
+
+const text="Aku sadar, dunia ini penuh pilihan. Tapi dari semua kemungkinan yang ada, aku tetap ingin kamu. Bukan cuma hari ini, tapi untuk setiap hari yang masih diberi waktu.";
+let i=0;
+function type(){
+  if(i<text.length){typing.innerHTML+=text[i++];setTimeout(type,45)}
+  else setTimeout(goPage3,1500);
+}
+
+function goPage3(){
+  page2.style.display='none';
+  page3.style.display='flex';
+  music1.pause();
+  music2.play();
+  fireLove();
+  setInterval(fireLove,1800);
+  setTimeout(endScene,9000);
+}
+
+/* FIRE LOVE */
+function fireLove(){
+  for(let i=0;i<32;i++){
+    const f=document.createElement('div');
+    f.className='fire';
+    f.innerHTML=['🤍','💗','💕','💖'][Math.floor(Math.random()*4)];
+    f.style.left='50%';f.style.top='50%';
+    f.style.fontSize=(22+Math.random()*38)+'px';
+    f.style.setProperty('--x',(Math.random()-0.5)*420+'px');
+    f.style.setProperty('--y',(Math.random()-0.5)*420+'px');
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1400);
+  }
+}
+
+/* FINAL CINEMATIC */
+function endScene(){
+  // ===== NAMA (GANTI DI SINI) =====
+  const name = 'SAYANG'; // contoh: RACHEL
+
+  // ===== TEXT SESUAI WAKTU =====
+  const hour = new Date().getHours();
+  let loveText = 'I LOVE U ' + name + ' 🤍';
+
+  if(hour >= 18 || hour < 5){
+    loveText = 'I LOVE U TONIGHT, ' + RACHEL + ' 🤍';
+  }
+
+  // ===== FADE OUT MUSIC =====
+  let vol = music2.volume;
+  const fadeMusic = setInterval(()=>{
+    if(vol > 100){
+      vol -= 100;
+      music2.volume = vol;
+    }else{
+      clearInterval(fadeMusic);
+    }
+  },200);
+
+  // ===== FADE BLACK SCREEN =====
+  const fade = document.createElement('div');
+  fade.className = 'fade';
+  document.body.appendChild(fade);
+
+  // ===== FINAL TEXT =====
+  const line = document.createElement('div');
+  line.className = 'final-line';
+  line.style.position = 'absolute';
+  line.style.top = '50%';
+  line.style.left = '50%';
+  line.style.transform = 'translate(-50%, -50%)';
+  line.style.textAlign = 'center';
+  line.style.opacity = '0';
+  line.style.fontSize = '34px';
+  line.style.letterSpacing = '3px';
+  document.body.appendChild(line);
+
+  // ===== TYPE + HEARTBEAT =====
+  let i = 0;
+  setTimeout(()=>{
+    line.style.opacity = '1';
+
+    const typing = setInterval(()=>{
+      if(i < loveText.length){
+        line.innerHTML += loveText.charAt(i);
+        i++;
+      }else{
+        clearInterval(typing);
+        line.style.animation = 'beat 1.4s infinite';
+      }
+    },90);
+
+    // getar halus
+    if(navigator.vibrate){
+      navigator.vibrate([200,100,200,100,300]);
+    }
+  },2500);
+
+  // ===== AUTO RESTART (LOOP LOVE) =====
+  setTimeout(()=>{
+    location.reload();
+  },20000);
+}
+
+
+
+
+</script>
+
+</body>
+</html>
